@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form Validation</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #3498db;
+        box-sizing: border-box;
+      }
+
+      #maincontainer {
+        display: flex;
+        justify-content: space-around;
+      }
+
+      .formcontainer {
+        background-color: #ccc;
+        margin-left: 20px;
+        margin-top: 20px;
+        margin-bottom: 20px;
+        height: 100%;
+        min-height: 400px;
+        height: 500px;
+        width: 40%;
+        max-width: 450px;
+        min-width: 300px;
+      }
+      .main {
+        background-color: #aa5858;
+        margin-left: 20px;
+        margin-top: 20px;
+        margin-bottom: 20px;
+        min-height: 100vh;
+        width: 40%;
+      }
+
+      h2 {
+        text-align: center;
+        /* margin: 0px 0px 10px 0px; */
+      }
+      input {
+        /* width: 100%; */
+        /* width: 340px; */
+        /* width: 420px; */
+        /* min-width: 280px; */
+        /* margin: auto; */
+        /* padding: 8px; */
+        /* border: 1px solid #ccc; */
+        /* border-radius: 5px; */
+        /* font-size: 16px; */
+      }
+      label {
+        display: block;
+        margin-left: 0px;
+      }
+      small {
+        display: block;
+        margin-left: 0px;
+      }
+      #username {
+        width: 100%;
+      }
+      .error {
+        display: block;
+        color: red;
+      }
+
+      /* input[type="submit"] { */
+      /* width: 322px; */
+      /* background-color: #3498db; */
+      /* border: 0px; */
+      /* color: white; */
+      /* cursor: pointer; */
+      /* } */
+      /* .error { */
+      /* color: red; */
+      /* text-align: left; */
+      /* } */
+    </style>
+  </head>
+  <body>
+    <div id="maincontainer">
+      <div class="formcontainer">
+        <form action="" onsubmit="return validateForm()">
+          <h2>Submit</h2>
+
+          <div class="formdesine">
+            <label for="username">Name:</label>
+            <input type="text" placeholder="Name" id="username" name="name" />
+            <small id="usererror" class="error">error</small>
+          </div>
+
+          <div class="formdesine">
+            <label for="useremail">Email:</label>
+            <input
+              type="email"
+              placeholder="Email"
+              id="useremail"
+              name="email"
+            />
+            <small id="emailerror" class="error">error</small>
+          </div>
+
+          <div class="formdesine">
+            <label for="userephone">Phone:</label>
+            <input
+              type="number"
+              placeholder="Phone"
+              id="userephone"
+              name="phone"
+            />
+            <small id="phoneerror" class="error">error</small>
+          </div>
+
+          <div class="formdesine">
+            <label for="userpass">Password:</label>
+            <input
+              type="password"
+              placeholder="Password"
+              id="userpass"
+              name="pass"
+            />
+            <small id="passerror" class="error">error</small>
+          </div>
+
+          <div class="formdesine">
+            <label for="cuserpass">Confirm Password:</label>
+            <input
+              type="password"
+              placeholder="Confirm Password"
+              id="cuserpass"
+              name="cpass"
+            /><span id="cpasserror" class="error">error</span>
+            <input type="submit" value="Submit" />
+          </div>
+        </form>
+      </div>
+
+      <div class="main" id="main">
+        Name: Age:
+        <!-- /display/  -->
+      </div>
+    </div>
+
+    <script>
+      let username = document.getElementById("username");
+      let password = document.getElementById("password");
+      let flag = 1;
+      function validateForm() {
+        // Validatr username
+        if (username.value == "") {
+          document.getElementById("usererror").innerHTML = "username is empty";
+          flag = 0;
+        } else {
+          document.getElementById("usererror").innerHTML = "";
+          flag = 1;
+        }
+
+        //Validate
+        if (password.value == "") {
+          document.getElementById("passerror").innerHTML = "pass is empty";
+          flag = 0;
+        } else {
+          document.getElementById("passerror").innerHTML = "";
+          flag = 1;
+        }
+
+        if (flag) {
+          document.getElementById("main").innerHTML = `
+          <p><storng>Name: </strong>${username.value}</p>
+          <p><storng>pass: </strong>${password.value}</p>
+          `;
+          return false;
+        } else {
+          return false;
+        }
+      }
+    </script>
+  </body>
+</html>

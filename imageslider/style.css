@@ -1,0 +1,28 @@
+body {
+  background-color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 80vh;
+}
+.container {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+}
+.arrow {
+  height: 150px;
+  cursor: pointer;
+}
+.right {
+  transform: rotate(180deg);
+}
+.fraem {
+  height: 300px;
+  width: 500px;
+  align-items: center;
+}
+.slider {
+  display: flex;
+  /* overflow: hidden;  */
+}

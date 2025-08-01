@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .container {
+        display: flex;
+        flex-wrap: wrap;
+      }
+      .card {
+        border: solid 1px;
+        flex: 22%;
+        margin: 5px;
+        padding: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>API</h1>
+    <div class="container">
+      <div class="card">
+        <h3>salam</h3>
+      </div>
+      <div class="card">
+        <h3>salam</h3>
+      </div>
+      <div class="card">
+        <h3>salam</h3>
+      </div>
+      <div class="card">
+        <h3>salam</h3>
+      </div>
+      <div class="card">
+        <h3>salam</h3>
+      </div>
+    </div>
+  </body>
+  <script>
+    const mydiv = document.querySelector(".container");
+    let display = async () => {
+      mydiv.innerHTML = "";
+      let product = await fetch("https://jsonplaceholder.typicode.com/posts");
+      let finalProduct = await product.json();
+      // console.log(finalProduct);
+      finalProduct.forEach((element) => {
+        // console.log(element.title);
+        mydiv.innerHTML += `
+        <div class="card">
+        <p><b>Title: </b>${element.title}</p>
+      </div>
+        `;
+      });
+    };
+    display();
+  </script>
+</html>

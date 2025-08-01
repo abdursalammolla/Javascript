@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form validation</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background-color: #3498db;
+        box-sizing: border-box;
+      }
+
+      #form-container {
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        width: 90%;
+        max-width: 400px;
+      }
+
+      h2 {
+        text-align: center;
+        margin: 0px 0px 10px 0px;
+      }
+      input {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 16px;
+      }
+      .error {
+        color: red;
+        text-align: left;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Form Validation</h1>
+    <form
+      action="/myaction.php"
+      name="myForm"
+      onsubmit="return validateForm()"
+      method="post"
+      id="form-container"
+    >
+      <div class="formdesign" id="name">
+        <label for="fuser">salam:</label>
+        <input type="text" name="fname" id="fuser" /><span
+          class="formerror"
+        ></span>
+      </div>
+      <div class="formdesign" id="email">
+        <label for="suser">sahid:</label>
+        <input type="email" name="femail" id="suser" /><span
+          class="formerror"
+        ></span>
+      </div>
+      <div class="formdesign" id="phone">
+        Phone: <input type="phone" name="fphone" /><span
+          class="formerror"
+        ></span>
+      </div>
+      <div class="formdesign" id="pass">
+        Password: <input type="password" name="fpass" /><span
+          class="formerror"
+        ></span>
+      </div>
+      <div class="formdesign" id="cpass">
+        Confirm Password: <input type="password" name="fcpass" /><span
+          class="formerror"
+        ></span>
+      </div>
+      <button class="but" type="submit">submit</button>
+    </form>
+  </body>
+  <script>
+    function clearErrors() {
+      errors = document.getElementsByClassName("formerror");
+      for (let item of errors) {
+        item.innerHTML = "";
+      }
+    }
+
+    function seterror(id, error) {
+      element = document.getElementById(id);
+      // console.log(element);
+      element.getElementsByClassName("formerror")[0].innerHTML = error;
+    }
+
+    function validateForm() {
+      var returnVal = true;
+      clearErrors();
+
+      var name = document.forms["myForm"]["fname"].value;
+      console.log(name);
+
+      if (name == "") {
+        seterror("name", "All field are mendatory");
+        returnVal = false;
+      } else if (name.length < 3) {
+        seterror("name", "Length of name is too short");
+
+        returnVal = false;
+      }
+
+      var email = document.forms["myForm"]["femail"].value;
+      if (email == "") {
+        seterror("email", "All field are mendatory");
+        returnVal = false;
+      } else if (email.length > 20) {
+        seterror("email", "Length of name is too Lonh");
+        returnVal = false;
+      }
+
+      var phone = document.forms["myForm"]["fphone"].value;
+      if (phone == "") {
+        seterror("phone", "All field are mendatory");
+        returnVal = false;
+      } else if (isNaN(phone)) {
+        seterror(
+          "phone",
+          "Only Numbers are allowed ! please enter valid Number"
+        );
+        returnVal = false;
+      } else if (phone.length < 10 || phone.length > 10) {
+        seterror(
+          "phone",
+          "Number should be of 10 Digits ! please enter valid Number"
+        );
+        returnVal = false;
+      }
+
+      var password = document.forms["myForm"]["fpass"].value;
+
+      if (password == "") {
+        seterror("pass", "All field are mendatory");
+        returnVal = false;
+      } else if (password.length < 6) {
+        seterror("pass", "Number should be length of 10 Digit");
+      }
+
+      var cpassword = document.forms["myForm"]["fcpass"].value;
+      console.log(cpassword);
+
+      if (cpassword == "") {
+        seterror("cpass", "All field are mendatory");
+        returnVal = false;
+      } else if (password != cpassword) {
+        seterror("cpass", "Please Enter same password");
+        returnVal = false;
+      }
+
+      return returnVal;
+    }
+  </script>
+</html>

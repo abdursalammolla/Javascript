@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body style="background-color: black; color: white">
+    <h1 style="text-align: center; justify-content: center">salam</h1>
+
+    <!-- <input type="text" id="input" />
+    <button id="button">click</button> -->
+    //*8 //
+    <div id="div">
+      <button id="but">delate</button>
+      <button id="but2">delate 2</button>
+      <button id="but3">delate 3</button>
+      <button id="but4">delate 4</button>
+      <button id="but5">delate 5</button>
+      <button id="but6">delate 6</button>
+      <button id="but7">delate 7</button>
+      <button id="but8">delate 8</button>
+      <button id="but9">delate 9</button>
+      <button id="but10">delate 10</button>
+    </div>
+    <h2 style="text-align: center">molla</h2>
+    --****!
+
+    <section>
+      <pre>
+        abdur <q>salam</q> "molla"
+        sakib
+       <abbr title="sahid molla">SM</abbr> sahid molla 
+        rafikul
+        rejeda bibi
+      </pre>
+    </section>
+    <address>
+      <pre>
+      written by salam. 
+      visit us at:
+       Example.come 
+        ytygygbjbh ghvhv
+         jhhhbhhv
+    </pre
+      >
+    </address>
+
+    <!-- <div id="main">
+      <div id="box"></div>
+      <div id="box2"></div> 
+      <div id="box3"></div>
+    </div>
+   <div id="box"></div>
+    <div id="box2">
+      <div id="in"></div>
+    </div> -->
+
+    <!-- <div id="myElement1">Hello</div>
+    <div id="myElement2">World</div> -->
+
+    <!-- <p id="myElement">hello, world</p> -->
+    <!-- <p id="sasasa">salam</p> -->
+
+    <!-- <button id="myButton">Click me</button> -->
+
+    <!--/***/ What is Event Delegation ?/***/-->
+
+    <!-- <ul id="myItem">
+       <li>Item 1</li>
+      <li>Item 2</li>
+      <li>Item 3</li>
+    </ul> -->
+
+    <!--/***/What is Event Bubbling ?/***/ -->
+    <!-- <div id="outer">
+      <div id="inner">
+        <button id="button">Click me</button>
+      </div>
+    </div> -->
+
+    <!-- // *** How can you stop event propagation or event bubbling in js **// -->
+
+    <!-- <div id="outer">
+      <div id="inner">
+        <button id="myButton">Click me</button>
+      </div>
+    </div> -->
+
+    <!----// // // //--
+    <style>
+      #div1 {
+        padding: 20px;
+        border: 1px solid black;
+        width: 50%;
+      }
+      #div2 {
+        padding: 20px;
+        border: 1px solid black;
+      }
+      #div3 {
+        padding: 20px;
+        border: 1px solid black;
+      }
+      #div4 {
+        padding: 20px;
+        border: 1px solid black;
+      }
+    </style>
+
+    <div id="div1">
+      div 1
+      <div id="div2">
+        div 2
+        <div id="div3">
+          div 3
+          <div id="div4">div 4</div>
+        </div>
+      </div>
+    </div>
+    <script>
+      let div1 = document.querySelector("#div1");
+      let div2 = document.querySelector("#div2");
+      let div3 = document.querySelector("#div3");
+      let div4 = document.querySelector("#div4");
+
+      div1.addEventListener("click", (e) => {
+        console.log("div 1");
+        // e.stopPropagation();
+      });
+      div2.addEventListener("click", (e) => {
+        console.log("div 2");
+        // e.stopPropagation();
+      });
+      div3.addEventListener("click", (e) => {
+        console.log("div 3");
+        // e.stopPropagation();
+      });
+      div4.addEventListener("click", (e) => {
+        console.log("div 4");
+        // e.stopPropagation();
+      });
+    </script>
+    // // // //--->
+
+    <!-- <div id="loader"></div>s -->
+    <!-- <input id="inputs" type="number" /> -->
+
+    <!-- <button id="button">on click</button> -->
+
+    <!-- <script src="index.js"></script> -->
+  </body>
+</html>

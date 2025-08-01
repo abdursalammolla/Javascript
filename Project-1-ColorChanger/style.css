@@ -1,0 +1,25 @@
+#grey {
+  border: solid black 1px;
+  padding: 20px;
+  background-color: grey;
+}
+#white {
+  border: solid black 1px;
+  padding: 20px;
+  background-color: white;
+}
+#blue {
+  border: solid black 1px;
+  padding: 20px;
+  background-color: blue;
+}
+#yellow {
+  border: solid black 1px;
+  padding: 20px;
+  background-color: yellow;
+}
+#purple {
+  border: solid black 1px;
+  padding: 20px;
+  background-color: purple;
+}

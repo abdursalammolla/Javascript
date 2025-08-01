@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body style="background-color: #212112; color: #fff">
+    <h1>salam</h1>
+  </body>
+
+  <script>
+    const div = document.createElement("div"); // create Element //
+    div.className = "main"; // add class attribute //
+    div.id = Math.round(Math.random() * 10 + 1); // add id attribute //
+    div.setAttribute("title", "generated title"); // add custom attribute //
+    div.style.backgroundColor = "green"; // add color //
+    div.style.padding = "12px"; // add style //
+    div.style.width = "100px"; // add style //
+    // div.innerText = "chai aur code"; // add Text  //
+    // const addtext = document.createTextNode("chai aur code"); // add Text better way //
+    // div.appendChild(addtext);
+    document.body.appendChild(div);
+    console.log(div);
+  </script>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Responsive Form</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="form-container">
+      <h1>Registration Form</h1>
+      <form id="userForm">
+        <div class="form-group">
+          <label for="name">Name:</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Enter your name"
+          />
+          <small class="error" id="nameError"></small>
+        </div>
+        <div class="form-group">
+          <label for="email">Email:</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email"
+          />
+          <small class="error" id="emailError"></small>
+        </div>
+        <div class="form-group">
+          <label for="password">Password:</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter your password"
+          />
+          <small class="error" id="passwordError"></small>
+        </div>
+        <button type="submit" id="submitBtn">Submit</button>
+      </form>
+
+      <div id="output" class="output">
+        <!-- Display submitted data here -->
+      </div>
+
+      <button id="clearBtn" class="clear-btn" style="display: none">
+        Clear Data
+      </button>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

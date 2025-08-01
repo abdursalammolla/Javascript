@@ -1,0 +1,20 @@
+{
+  "name": "salam",
+  "score": 11.34,
+  "admin": false,
+  "license": null,
+  "shopItem": ["food", "clothes", "sunflower oil"],
+  "myObj": {
+    "name": "nested",
+    "marks": "45",
+    "shopItem": ["food", "clothes", "sunflower oil"]
+  }
+},
+
+
+{"employees":[
+  {"firstName":"John", "lastName":"Doe"},
+  {"firstName":"Anna", "lastName":"Smith"},
+  {"firstName":"Peter", "lastName":"Jones"}
+]}
+

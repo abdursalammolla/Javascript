@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chai aur code in DOM</title>
+  </head>
+  <body style="background-color: #212112; color: #fff">
+    <ul class="language">
+      <li>Javascript</li>
+    </ul>
+  </body>
+  <script>
+    // Create DOM Element using through the function //
+    // this tecnic is use to small project //
+    function addLanguage(langName) {
+      const li = document.createElement("li");
+      li.innerHTML = `${langName}`;
+      document.querySelector(".language").appendChild(li);
+    }
+    addLanguage("python");
+    addLanguage("typescript");
+    // End //
+
+    // this tecnic is use to big project //
+    function addOptiLanguge(langName) {
+      const li = document.createElement("li");
+      li.appendChild(document.createTextNode(langName));
+      document.querySelector(".language").appendChild(li);
+    }
+    addOptiLanguge("golang");
+    // ++++++ End, Create DOM Element using  through the function +++++ //
+
+    // HOW to EDIT DOM Element //
+    const seciondLang = document.querySelector("li:nth-child(2)");
+    console.log(seciondLang);
+
+    // 1. Edit DOM Element using "innerHTML" //
+    seciondLang.innerHTML = "Momo";
+
+    // 2. Edit DOM Element, create a New whole Element //
+    const newli = document.createElement("li");
+    newli.textContent = "Mojo";
+    seciondLang.replaceWith(newli);
+
+    // 3. Edit DOM Element using "outerHTML" //
+    const firstLang = document.querySelector("li:first-child");
+    firstLang.outerHTML = "<li>Typescript</li>";
+    ///++++++++ End +++++++++//
+
+    // Remove DOM Element //
+    const lastLang = document.querySelector("li:last-child");
+    lastLang.remove();
+  </script>
+</html>
